@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Корзина — Salvia</title>
+<meta name="description" content="Ваша корзина в Salvia.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="preload" href="fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgFE_.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="cart" class="">
+<div id="site-top"></div>
+<main id="main">
+
+<section class="phead"><div class="wrap"><h1>Корзина</h1></div></section>
+<div class="wrap">
+  <div class="empty" id="cart-empty" hidden><h3>В корзине пока пусто</h3><p>Загляните в хиты продаж или соберите подарок из коробки и клубники в шоколаде.</p><a class="btn" href="catalog.html">Перейти в каталог</a></div>
+  <div class="cartgrid" id="cart-full" hidden>
+    <div class="lines" id="lines"></div>
+    <aside class="box"><h2>Ваш заказ</h2><div class="tot" id="tot"></div>
+      <div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div><small id="free" style="color:var(--muted)"></small>
+      <a class="btn btn--block" href="checkout.html">Оформить заказ</a><a class="link back" href="catalog.html">Продолжить покупки</a>
+    </aside>
+  </div>
+</div>
+
+</main>
+<div id="site-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оформление заказа — Salvia</title>
+<meta name="description" content="Оформите доставку букета по Алматы. Демо-оформление, оплата не выполняется.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="preload" href="fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgFE_.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="checkout" class="">
+<div id="site-top"></div>
+<main id="main">
+
+<section class="phead"><div class="wrap"><h1>Оформление</h1></div></section>
+<div class="wrap">
+  <div class="empty" id="co-empty" hidden><h3>Корзина пуста</h3><p>Сначала выберите букет, потом вернёмся к оформлению.</p><a class="btn" href="catalog.html">В каталог</a></div>
+  <div class="cartgrid" id="co-form-wrap">
+    <form class="form" id="co-form" novalidate>
+      <fieldset class="fs"><legend>Кто заказывает</legend>
+        <div class="row2">
+          <label class="lab"><span>Ваше имя</span><input class="fld" id="name" autocomplete="name" placeholder="Айдана"><em class="err">Укажите имя</em></label>
+          <label class="lab"><span>Телефон</span><input class="fld" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (700) 000-00-00"><em class="err">Введите номер полностью</em></label>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend>Куда и когда</legend>
+        <label class="lab"><span>Адрес доставки в Алматы</span><input class="fld" id="addr" autocomplete="street-address" placeholder="Улица, дом, квартира или офис"><em class="err">Укажите адрес</em></label>
+        <label class="chk"><input type="checkbox" id="other"><span>Получатель другой человек</span></label>
+        <div class="row2" id="rcv" hidden>
+          <label class="lab"><span>Имя получателя</span><input class="fld" id="rname" placeholder="Имя"></label>
+          <label class="lab"><span>Телефон получателя</span><input class="fld" id="rphone" type="tel" inputmode="tel" placeholder="+7 (700) 000-00-00"><em class="err">Введите номер полностью</em></label>
+        </div>
+        <label class="lab"><span>Дата</span><input class="fld" id="date" type="date" style="max-width:260px"></label>
+        <div class="lab"><span>Интервал доставки</span><div class="pills" id="slots" role="radiogroup"></div></div>
+        <label class="chk"><input type="checkbox" id="anon"><span>Анонимно<small>Курьер не назовёт, от кого цветы</small></span></label>
+        <label class="lab"><span>Комментарий курьеру</span><textarea class="fld" id="note" placeholder="Домофон, этаж, как позвонить"></textarea></label>
+      </fieldset>
+      <fieldset class="fs"><legend>Оплата</legend>
+        <div class="pay">
+          <label><input type="radio" name="pay" value="Kaspi" checked><span><b>Kaspi</b><small>Пришлём ссылку на оплату в WhatsApp</small></span></label>
+          <label><input type="radio" name="pay" value="Картой онлайн"><span><b>Картой онлайн</b><small>Visa, Mastercard, Halyk</small></span></label>
+          <label><input type="radio" name="pay" value="Картой курьеру"><span><b>Картой при получении</b><small>Терминал у курьера</small></span></label>
+        </div>
+        <p class="demo">Это демо-макет: заказ нигде не оформляется и деньги не списываются.</p>
+      </fieldset>
+      <button class="btn" type="submit" style="width:100%;max-width:420px">Подтвердить заказ</button>
+    </form>
+    <aside class="box" id="co-aside"><h2>Ваш заказ</h2><div class="mini" id="mini"></div><div class="tot" id="tot"></div><a class="link back" href="cart.html">Изменить корзину</a></aside>
+  </div>
+  <div class="done" id="co-done" hidden>
+    <div class="ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Спасибо, <em>заказ принят</em></h1>
+    <p>Номер заказа <b class="num" id="done-no"></b>. Флорист уже собирает букет, фото пришлём в WhatsApp до выезда курьера.<span id="anon-note" hidden> Доставим анонимно.</span></p>
+    <div class="box"><div class="tot" id="done-sum"></div></div>
+    <p class="demo">Демо-макет: оплата не проводилась, заказ не передан в магазин.</p>
+    <div class="btns"><a class="btn" href="index.html">На главную</a><a class="btn btn--line" href="catalog.html">Ещё букеты</a></div>
+  </div>
+</div>
+
+</main>
+<div id="site-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

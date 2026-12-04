@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог букетов — Salvia, Алматы</title>
+<meta name="description" content="Букеты, коробки, корзины, Grand и клубника в шоколаде. Фильтры по цене и типу, доставка по Алматы за 2 часа.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="preload" href="fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgFE_.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="catalog" class="">
+<div id="site-top"></div>
+<main id="main">
+
+<section class="phead"><div class="wrap"><h1 id="ph-title">Каталог</h1><p>Выберите букет по поводу, цвету или бюджету. Цена указана за размер S, больше размеры выбираются на странице букета.</p></div></section>
+<div class="filters"><div class="wrap">
+  <div class="frow frow--t" id="f-type" role="group" aria-label="Раздел"></div>
+  <div class="frow" id="f-price" role="group" aria-label="Цена"></div>
+</div></div>
+<section class="wrap" style="min-height:60vh">
+  <div class="count" id="count"><span></span><button id="reset" hidden>Сбросить</button><div class="sort"><label class="sr" for="sort">Сортировка</label><select id="sort" aria-label="Сортировка"><option value="pop">Популярные</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="new">Новинки</option></select></div></div>
+  <div class="grid grid--4" id="cat-grid"></div>
+  <div class="empty" id="empty" hidden><h3>Ничего не нашли</h3><p>С такими фильтрами букетов нет. Попробуйте другую цену или раздел.</p><button class="btn" id="reset2">Сбросить фильтры</button></div>
+  <div style="height:90px"></div>
+</section>
+
+</main>
+<div id="site-bottom"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
