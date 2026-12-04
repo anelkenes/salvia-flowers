@@ -1,6 +1,6 @@
 /* Salvia — логика страниц */
 (function () {
-  const { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB } = window.SL;
+  const { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB, flyToCart, tick } = window.SL;
   const page = document.body.dataset.page;
   const minPrice = list => Math.min(...list.map(p => p.base));
   const SECTIONS = [{ id: 'all', label: 'Все' }, { id: 'hit', label: 'Хиты продаж' }, { id: 'new', label: 'Новинки недели' }, ...S.types];
@@ -36,7 +36,8 @@
     if (!PRICES.some(s => s.id === st.price)) st.price = 'all';
     const chips = (id, arr, key) => $(id).innerHTML = arr.map(o => `<button class="chip" data-${key}="${o.id}" aria-pressed="${st[key] === o.id}">${o.label}</button>`).join('');
     const sorters = { pop: (a, b) => 0, asc: (a, b) => a.base - b.base, desc: (a, b) => b.base - a.base, new: (a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) };
-    function render() {
+    let first = true;
+    function paint() {
       chips('#f-type', SECTIONS, 'type'); chips('#f-price', PRICES, 'price');
       $('#sort').value = st.sort;
       const pf = PRICES.find(p => p.id === st.price).f || (() => true);
@@ -51,6 +52,12 @@
       const nq = new URLSearchParams(); if (st.type !== 'all') nq.set('type', st.type); if (st.price !== 'all') nq.set('price', st.price); if (st.sort !== 'pop') nq.set('sort', st.sort);
       history.replaceState(null, '', location.pathname + (nq.toString() ? '?' + nq : ''));
       reveal();
+    }
+    function render() {
+      if (first || window.SL.reduce) { first = false; paint(); return; }
+      const grid = $('#cat-grid');
+      grid.classList.add('is-fading');
+      setTimeout(() => { paint(); grid.classList.remove('is-fading'); }, 200);
     }
     document.addEventListener('click', e => {
       const t = e.target.closest('[data-type]'), p = e.target.closest('[data-price]');
@@ -87,20 +94,21 @@
     $('#sizes').innerHTML = ['S', 'M', 'L'].map(k => `<button class="size" data-size="${k}" aria-pressed="${k === 'S'}"><b>${k}</b><small>${esc(p.sizes[k])}</small><span class="p">${fmt(sizePrice(p, k))}</span></button>`).join('');
     $('#adds').innerHTML = S.addons.map(a => `<label class="add"><input type="checkbox" data-addon="${a.id}"><span class="add__i">${a.img ? `<img src="${a.img}" alt="">` : (a.id === 'balloons' ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="9" rx="5.5" ry="6.5"/><path d="M12 15.5l-1 2.5h2l-1-2.5zM12 18c0 2-1.5 2.5-1.5 4"/></svg>' : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3h6M10 3v3c-3 1-5 4-5 8 0 4 2 7 7 7s7-3 7-7c0-4-2-7-5-8V3"/></svg>')}</span><span><b>${a.name}</b><small>${a.note}</small></span><span class="rt"><span class="p">+${fmt(a.price)}</span><span class="ck">${I.check}</span></span></label>`).join('');
     const total = () => (sizePrice(p, state.size) + [...state.addons].reduce((s, a) => s + addonById(a).price, 0)) * state.qty;
-    const upd = () => {
+    const upd = (anim) => {
       $('#price').textContent = fmt(sizePrice(p, state.size));
       $('#sizelabel').textContent = p.sizes[state.size];
       $('#qty').textContent = state.qty;
       $('#addbtn').innerHTML = `В корзину · ${fmt(total())}`;
+      if (anim) { tick($('#price')); tick($('#addbtn')); }
     };
-    $('#sizes').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (!b) return; state.size = b.dataset.size; $$('[data-size]').forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); });
-    $('#adds').addEventListener('change', e => { const a = e.target.dataset.addon; e.target.checked ? state.addons.add(a) : state.addons.delete(a); upd(); });
+    $('#sizes').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (!b) return; state.size = b.dataset.size; $$('[data-size]').forEach(x => x.setAttribute('aria-pressed', x === b)); upd(true); });
+    $('#adds').addEventListener('change', e => { const a = e.target.dataset.addon; e.target.checked ? state.addons.add(a) : state.addons.delete(a); upd(true); });
     $('#minus').onclick = () => { state.qty = Math.max(1, state.qty - 1); upd(); };
     $('#plus').onclick = () => { state.qty = Math.min(20, state.qty + 1); upd(); };
     const cardTxt = $('#cardtxt');
     cardTxt.addEventListener('input', () => { $('#cardn').textContent = cardTxt.value.length; });
     const item = () => ({ id: p.id, size: state.size, addons: [...state.addons], card: cardTxt.value.trim(), qty: state.qty });
-    $('#addbtn').onclick = () => { Cart.add(item()); toast(`«${p.name}», размер ${state.size}: в корзине`); };
+    $('#addbtn').onclick = () => { Cart.add(item()); flyToCart($('#addbtn')); toast(`«${p.name}», размер ${state.size}: в корзине`); };
     $('#buynow').onclick = () => { Cart.add(item()); location.href = 'checkout.html'; };
     const rel = S.products.filter(x => x.id !== p.id && x.types.some(t => p.types.includes(t))).concat(S.products.filter(x => x.id !== p.id)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
     $('#related').innerHTML = rel.map((r, i) => card(r, i * .07)).join('');

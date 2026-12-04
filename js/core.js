@@ -16,12 +16,12 @@
   /* ---------- корзина ---------- */
   const Cart = {
     get() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } },
-    set(items) { localStorage.setItem(KEY, JSON.stringify(items)); Cart.badge(); document.dispatchEvent(new CustomEvent('cart:change')); },
+    set(items, pop) { localStorage.setItem(KEY, JSON.stringify(items)); Cart.badge(pop); document.dispatchEvent(new CustomEvent('cart:change')); },
     keyOf: i => [i.id, i.size, [...i.addons].sort().join('+'), i.card || ''].join('|'),
     add(item) {
       const items = Cart.get(), k = Cart.keyOf(item), ex = items.find(i => Cart.keyOf(i) === k);
       if (ex) ex.qty = Math.min(20, ex.qty + item.qty); else items.push(item);
-      Cart.set(items);
+      Cart.set(items, true);
     },
     setQty(k, q) {
       let items = Cart.get();
@@ -34,7 +34,7 @@
     count() { return Cart.get().reduce((s, i) => s + i.qty, 0); },
     sub() { return Cart.get().reduce((s, i) => s + Cart.line(i), 0); },
     ship(sub) { return sub === 0 || sub >= S.freeFrom ? 0 : S.deliveryFee; },
-    badge() { $$('[data-cart-count]').forEach(b => { const n = Cart.count(); b.textContent = n || ''; b.dataset.n = n; }); }
+    badge(pop) { $$('[data-cart-count]').forEach(b => { const n = Cart.count(); b.textContent = n || ''; b.dataset.n = n; if (pop && n) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); const ic = b.closest('.iconbtn'); if (ic) { ic.classList.remove('bump'); void ic.offsetWidth; ic.classList.add('bump'); } } }); }
   };
 
   /* ---------- иконки ---------- */
@@ -58,7 +58,7 @@
   function chrome() {
     const top = $('#site-top');
     if (top) top.innerHTML = `
-      <div class="strip">Доставка по Алматы <b>за 2 часа</b> · бесплатно от ${fmt(S.freeFrom)}<span class="x"> · фото букета до выезда курьера</span></div>
+      <div class="strip" role="marquee" aria-label="Доставка по Алматы за 2 часа, фото букета перед отправкой, бесплатно от ${fmt(S.freeFrom)}"><div class="strip__track">${[0,1].map(() => `<span>Доставка по Алматы <b>за 2 часа</b> · Фото букета перед отправкой · Бесплатно от ${fmt(S.freeFrom)} · Свежесть 5 дней или заменим · Открытка от руки</span>`).join('')}</div></div>
       <header class="hdr"><div class="wrap hdr__in">
         <a class="logo" href="index.html" aria-label="Salvia, на главную"><b>Salv<i>i</i>a</b><span>цветочное ателье</span></a>
         <nav class="nav" aria-label="Основное">${nav.map(([t, h]) => `<a href="${h}" ${(page === 'catalog' && h === 'catalog.html') ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
@@ -120,10 +120,46 @@
     e.preventDefault();
     const p = byId(b.dataset.quick);
     Cart.add({ id: p.id, size: 'S', addons: [], card: '', qty: 1 });
+    flyToCart(b);
     toast(`«${p.name}» добавлен в корзину`);
   });
 
-  window.SL = { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function flyToCart(from) {
+    Cart.badge(true);
+    if (reduce || !from) return;
+    const cart = document.querySelector('.hdr a.iconbtn[href="cart.html"]');
+    if (!cart) return;
+    const a = from.getBoundingClientRect(), b = cart.getBoundingClientRect();
+    const d = document.createElement('i');
+    d.className = 'fly';
+    d.style.cssText = `left:${a.left + a.width / 2}px;top:${a.top + a.height / 2}px;--dx:${b.left + b.width / 2 - (a.left + a.width / 2)}px;--dy:${b.top + b.height / 2 - (a.top + a.height / 2)}px`;
+    document.body.appendChild(d);
+    d.addEventListener('animationend', () => d.remove());
+  }
+
+  function tick(el) {
+    if (!el || reduce) return;
+    el.classList.remove('tick');
+    void el.offsetWidth;
+    el.classList.add('tick');
+  }
+
+  /* parallax героя */
+  const heroImg = document.querySelector('.hero__arch img');
+  if (heroImg && !reduce) {
+    let raf = 0;
+    window.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        heroImg.style.translate = `0 ${Math.min(70, window.scrollY * 0.16)}px`;
+        raf = 0;
+      });
+    }, { passive: true });
+  }
+
+  window.SL = { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB, flyToCart, tick, reduce };
   chrome();
-  window.addEventListener('storage', Cart.badge);
+  window.addEventListener('storage', () => Cart.badge());
 })();
