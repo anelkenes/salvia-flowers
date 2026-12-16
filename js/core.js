@@ -78,7 +78,7 @@
           <div><a class="logo" href="index.html"><b>Salv<i>i</i>a</b></a><p class="ftr__big">Цветы, собранные руками. Алматы.</p></div>
           <div><h4>Магазин</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="catalog.html?type=пионы">Пионы</a></li><li><a href="catalog.html?type=в коробке">В коробке</a></li><li><a href="catalog.html?type=клубника">Клубника в шоколаде</a></li></ul></div>
           <div><h4>Салон</h4><ul><li><a href="about.html#about">О нас</a></li><li><a href="about.html#delivery">Доставка и оплата</a></li><li><a href="about.html#faq">Вопросы</a></li><li><a href="cart.html">Корзина</a></li></ul></div>
-          <div><h4>Связь</h4><ul><li><a href="${wa()}">WhatsApp</a></li><li><a href="tel:+77017672256">+7${NB}701${NB}767${NB}22${NB}56</a></li><li>Ежедневно 9:00–22:00</li></ul></div>
+          <div><h4>Связь</h4><ul><li><a href="${wa()}">WhatsApp</a></li><li><a href="tel:+77016572256">+7${NB}701${NB}657${NB}22${NB}56</a></li><li>Ежедневно 9:00–22:00</li></ul></div>
         </div>
         <div class="ftr__bot"><span>© 2026 Salvia · Сделано OY</span><span>Изображения созданы нейросетью</span></div>
       </div></footer>
