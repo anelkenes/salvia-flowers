@@ -10,8 +10,8 @@
 <link rel="preload" href="fonts/manrope-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/bordo.jpg" as="image">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fonts.css?v=air3">
+<link rel="stylesheet" href="css/style.css?v=air3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home" class="">
@@ -37,10 +37,11 @@
 <section class="sec" id="order"><div class="wrap">
   <div class="sec__head"><h2>Как заказать</h2></div>
   <ol class="ordersteps">
-    <li><b>01</b><h3>Букет</h3><p>Выберите композицию в каталоге.</p></li>
-    <li><b>02</b><h3>Фото</h3><p>Пришлём снимок вашего букета до выезда.</p></li>
-    <li><b>03</b><h3>Доставка</h3><p>Курьер привезёт по Алматы за 2 часа.</p></li>
+    <li><b>01</b><h3>Букет</h3><p>Выберите композицию.</p></li>
+    <li><b>02</b><h3>Сборка</h3><p>Флорист соберёт заказ.</p></li>
+    <li><b>03</b><h3>Вручение</h3><p>Курьер передаст букет.</p></li>
   </ol>
+  <p class="quiet">Доставка по Алматы за 2 часа. Фото букета пришлём до выезда.</p>
 </div></section>
 
 <section class="sec" id="holiday"><div class="wrap">
@@ -78,15 +79,17 @@
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec revs-sec"><div class="wrap">
   <div class="sec__head"><h2>Отзывы</h2></div>
+</div>
   <div class="revs" id="revs"></div>
-</div></section>
+  <div class="revs__dots" id="revdots" hidden></div>
+</section>
 
 </main>
 <div id="site-bottom"></div>
-<script src="js/data.js"></script>
-<script src="js/core.js"></script>
-<script src="js/pages.js"></script>
+<script src="js/data.js?v=air3"></script>
+<script src="js/core.js?v=air3"></script>
+<script src="js/pages.js?v=air3"></script>
 </body>
 </html>
