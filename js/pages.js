@@ -1,6 +1,6 @@
 /* Salvia — логика страниц */
 (function () {
-  const { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB, flyToCart, tick } = window.SL;
+  const { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, waText, card, reveal, toast, NB, flyToCart, tick } = window.SL;
   const page = document.body.dataset.page;
   const minPrice = list => Math.min(...list.map(p => p.base));
   const SECTIONS = [{ id: 'all', label: 'Все' }, { id: 'hit', label: 'Хиты продаж' }, { id: 'new', label: 'Новинки недели' }, ...S.types];
@@ -11,18 +11,23 @@
   function home() {
     const P = S.products;
     const tiles = [
-      ['t1', 'Хиты продаж', 'hit', 'img/girl-pastel-bouquet.jpg', P.filter(p => p.hit), '50% 40%'],
-      ['t2', 'Новинки недели', 'new', 'img/girl-hatbox.jpg', P.filter(p => p.isNew), '50% 30%'],
-      ['t3', 'Пионы', 'пионы', 'img/bordo.jpg', P.filter(p => p.types.includes('пионы')), '50% 50%'],
-      ['t4', 'Комбо', 'комбо', 'img/combo-balloons.jpg', P.filter(p => p.types.includes('комбо')), '40% 60%'],
-      ['t5', 'Клубника в шоколаде', 'клубника', 'img/strawberry-roses.jpg', P.filter(p => p.types.includes('клубника')), '50% 50%']
+      ['t1', 'Хиты продаж', 'hit', 'img/girl-pastel-bouquet.jpg', P.filter(p => p.hit), '50% 12%'],
+      ['t2', 'Новинки недели', 'new', 'img/girl-hatbox.jpg', P.filter(p => p.isNew), '50% 8%'],
+      ['t3', 'Пионы', 'пионы', 'img/bordo.jpg', P.filter(p => p.types.includes('пионы')), '50% 42%'],
+      ['t4', 'Комбо', 'комбо', 'img/combo-balloons.jpg', P.filter(p => p.types.includes('комбо')), '50% 18%'],
+      ['t5', 'Клубника в шоколаде', 'клубника', 'img/strawberry-roses.jpg', P.filter(p => p.types.includes('клубника')), '50% 46%']
     ];
     $('#tiles').innerHTML = tiles.map(([c, t, id, img, list, pos], i) => `
       <a class="tile ${c} ${c === 't6' ? 'tile--wide' : ''} rv" style="--d:${(i % 3) * .08}s" href="catalog.html?type=${encodeURIComponent(id)}">
         <img src="${img}" alt="" loading="lazy" style="object-position:${pos}">
         <div class="tile__t"><h3>${t}</h3><span class="pr">от${NB}${fmt(minPrice(list))}</span></div></a>`).join('');
-    $('#hits').innerHTML = P.filter(p => p.hit && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .07)).join('');
-    $('#news').innerHTML = P.filter(p => p.isNew && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .07)).join('');
+    const bouquetMin = Math.min(...P.filter(p => !p.types.includes('клубника')).map(p => p.base));
+    const fromEl = $('[data-from-bouquet]');
+    if (fromEl) fromEl.textContent = fmt(bouquetMin);
+    $('#hits-grid').innerHTML = P.filter(p => p.hit && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .04, true)).join('');
+    const holidayIds = ['combo-prazdnik', 'combo-sladkiy', 'grand-rose', 'rubin'];
+    $('#holiday-grid').innerHTML = holidayIds.map(id => byId(id)).filter(Boolean).map((p, i) => card(p, i * .04)).join('');
+    $('#news').innerHTML = P.filter(p => p.isNew && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .04)).join('');
     $('#glist').innerHTML = P.filter(p => p.types.includes('grand')).sort((a, b) => a.base - b.base).map(p =>
       `<a href="product.html?id=${p.id}"><b>${esc(p.name)}</b><span>от${NB}${fmt(p.base)}</span><small>${esc(p.sub)}</small></a>`).join('');
     $('#revs').innerHTML = S.reviews.map((r, i) => `<div class="rev rv" style="--d:${i * .1}s"><q>${esc(r.q)}</q><footer><b>${esc(r.n)}</b> · ${esc(r.c)}</footer></div>`).join('');
@@ -43,7 +48,7 @@
       const pf = PRICES.find(p => p.id === st.price).f || (() => true);
       const list = S.products.filter(p => inSection(p, st.type) && pf(p)).sort(sorters[st.sort]);
       const sec = SECTIONS.find(s => s.id === st.type);
-      $('#ph-title').innerHTML = st.type === 'all' ? 'Каталог' : `<em>${sec.label}</em>`;
+      $('#ph-title').textContent = st.type === 'all' ? 'Каталог' : sec.label;
       $('#count').firstElementChild.textContent = `${plural(list.length, ['букет', 'букета', 'букетов'])} из ${S.products.length}`;
       $('#reset').hidden = st.type === 'all' && st.price === 'all';
       $('#cat-grid').innerHTML = list.map((p, i) => card(p, (i % 4) * .06)).join('');
@@ -110,6 +115,10 @@
     const item = () => ({ id: p.id, size: state.size, addons: [...state.addons], card: cardTxt.value.trim(), qty: state.qty });
     $('#addbtn').onclick = () => { Cart.add(item()); flyToCart($('#addbtn')); toast(`«${p.name}», размер ${state.size}: в корзине`); };
     $('#buynow').onclick = () => { Cart.add(item()); location.href = 'checkout.html'; };
+    const waBtn = $('#waorder');
+    const syncWa = () => { if (waBtn) waBtn.href = wa(waText(p, state.size)); };
+    syncWa();
+    $('#sizes').addEventListener('click', syncWa);
     const rel = S.products.filter(x => x.id !== p.id && x.types.some(t => p.types.includes(t))).concat(S.products.filter(x => x.id !== p.id)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
     $('#related').innerHTML = rel.map((r, i) => card(r, i * .07)).join('');
     upd(); reveal();
