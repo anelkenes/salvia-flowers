@@ -58,16 +58,16 @@
   function chrome() {
     const top = $('#site-top');
     if (top) top.innerHTML = `
-      <div class="strip" role="marquee" aria-label="Доставка по Алматы за 2 часа, фото букета перед отправкой, бесплатно от ${fmt(S.freeFrom)}"><div class="strip__track">${[0,1].map(() => `<span>Доставка по Алматы <b>за 2 часа</b> · Фото букета перед отправкой · Бесплатно от ${fmt(S.freeFrom)} · Свежесть 5 дней или заменим · Открытка от руки</span>`).join('')}</div></div>
+      <div class="strip">Доставка по Алматы <b>за 2 часа</b> · Фото букета перед отправкой · Бесплатно от ${fmt(S.freeFrom)}</div>
       <header class="hdr"><div class="wrap hdr__in">
-        <a class="logo" href="index.html" aria-label="Salvia, на главную"><b>Salv<i>i</i>a</b><span>цветочное ателье</span></a>
+        <a class="logo" href="index.html" aria-label="Salvia, на главную"><b>Salvia</b><span>цветочное ателье</span></a>
         <nav class="nav" aria-label="Основное">${nav.map(([t, h]) => `<a href="${h}" ${(page === 'catalog' && h === 'catalog.html') ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
         <div class="hdr__r">
           <a class="iconbtn" href="cart.html" aria-label="Корзина">${I.bag}<span class="badge" data-cart-count></span></a>
           <button class="iconbtn burger" aria-label="Открыть меню" aria-expanded="false" data-menu>${I.burger}</button>
         </div></div></header>
       <div class="menu" id="menu" aria-hidden="true">
-        <div class="menu__top"><a class="logo" href="index.html"><b>Salv<i>i</i>a</b></a><button class="iconbtn" aria-label="Закрыть меню" data-menu-close>${I.close}</button></div>
+        <div class="menu__top"><a class="logo" href="index.html"><b>Salvia</b></a><button class="iconbtn" aria-label="Закрыть меню" data-menu-close>${I.close}</button></div>
         <nav><a href="catalog.html">Каталог</a><a href="catalog.html?type=пионы">Пионы <em>и розы</em></a><a href="about.html#delivery">Доставка</a><a href="about.html#about">О нас</a><a href="about.html#contacts">Контакты</a><a href="cart.html">Корзина</a></nav>
         <div class="menu__foot"><span>Ежедневно 9:00–22:00</span><a href="${wa()}">Написать в WhatsApp</a></div>
       </div>`;
@@ -75,7 +75,7 @@
     if (bot) bot.innerHTML = `
       <footer class="ftr"><div class="wrap">
         <div class="ftr__grid">
-          <div><a class="logo" href="index.html"><b>Salv<i>i</i>a</b></a><p class="ftr__big">Цветы, собранные руками. Алматы.</p></div>
+          <div><a class="logo" href="index.html"><b>Salvia</b></a><p class="ftr__big">Цветы, собранные руками. Алматы.</p></div>
           <div><h4>Магазин</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="catalog.html?type=пионы">Пионы</a></li><li><a href="catalog.html?type=в коробке">В коробке</a></li><li><a href="catalog.html?type=клубника">Клубника в шоколаде</a></li></ul></div>
           <div><h4>Салон</h4><ul><li><a href="about.html#about">О нас</a></li><li><a href="about.html#delivery">Доставка и оплата</a></li><li><a href="about.html#faq">Вопросы</a></li><li><a href="cart.html">Корзина</a></li></ul></div>
           <div><h4>Связь</h4><ul><li><a href="${wa()}">WhatsApp</a></li><li><a href="tel:+77016572256">+7${NB}701${NB}657${NB}22${NB}56</a></li><li>Ежедневно 9:00–22:00</li></ul></div>
@@ -144,19 +144,6 @@
     el.classList.remove('tick');
     void el.offsetWidth;
     el.classList.add('tick');
-  }
-
-  /* parallax героя */
-  const heroImg = document.querySelector('.hero__arch img');
-  if (heroImg && !reduce) {
-    let raf = 0;
-    window.addEventListener('scroll', () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        heroImg.style.translate = `0 ${Math.min(70, window.scrollY * 0.16)}px`;
-        raf = 0;
-      });
-    }, { passive: true });
   }
 
   window.SL = { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB, flyToCart, tick, reduce };
