@@ -21,10 +21,7 @@
       <a class="tile ${c} ${c === 't6' ? 'tile--wide' : ''} rv" style="--d:${(i % 3) * .08}s" href="catalog.html?type=${encodeURIComponent(id)}">
         <img src="${img}" alt="" loading="lazy" style="object-position:${pos}">
         <div class="tile__t"><h3>${t}</h3><span class="pr">от${NB}${fmt(minPrice(list))}</span></div></a>`).join('');
-    const bouquetMin = Math.min(...P.filter(p => !p.types.includes('клубника')).map(p => p.base));
-    const fromEl = $('[data-from-bouquet]');
-    if (fromEl) fromEl.textContent = fmt(bouquetMin);
-    $('#hits-grid').innerHTML = P.filter(p => p.hit && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .04, true)).join('');
+    $('#hits-grid').innerHTML = P.filter(p => p.hit && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .04)).join('');
     const holidayIds = ['combo-prazdnik', 'combo-sladkiy', 'grand-rose', 'rubin'];
     $('#holiday-grid').innerHTML = holidayIds.map(id => byId(id)).filter(Boolean).map((p, i) => card(p, i * .04)).join('');
     $('#news').innerHTML = P.filter(p => p.isNew && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .04)).join('');
