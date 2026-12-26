@@ -53,12 +53,16 @@
     ['Каталог', 'catalog.html'], ['Доставка', 'about.html#delivery'], ['О нас', 'about.html#about'], ['Контакты', 'about.html#contacts']
   ];
   const page = document.body.dataset.page;
-  const wa = (t) => `https://wa.me/${S.wa}?text=${encodeURIComponent('Здравствуйте! Хочу такой сайт')}`;
+  const quoted = name => /[«»]/.test(name) ? name : `«${name}»`;
+  const waText = (p, size) => p
+    ? `Здравствуйте! Хочу заказать ${quoted(p.name)}${size ? ', размер ' + size + ', ' + fmt(sizePrice(p, size)) : ', от ' + fmt(p.base)}.`
+    : 'Здравствуйте! Хочу заказать букет в Salvia.';
+  const wa = (t) => `https://wa.me/${S.wa}?text=${encodeURIComponent(t || waText())}`;
 
   function chrome() {
     const top = $('#site-top');
     if (top) top.innerHTML = `
-      <div class="strip">Доставка по Алматы <b>за 2 часа</b> · Фото букета перед отправкой · Бесплатно от ${fmt(S.freeFrom)}</div>
+      <div class="strip">Доставка <b>за 2 часа</b> · Фото до выезда · Бесплатно от ${fmt(S.freeFrom)}</div>
       <header class="hdr"><div class="wrap hdr__in">
         <a class="logo" href="index.html" aria-label="Salvia, на главную"><b>Salvia</b><span>цветочное ателье</span></a>
         <nav class="nav" aria-label="Основное">${nav.map(([t, h]) => `<a href="${h}" ${(page === 'catalog' && h === 'catalog.html') ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
@@ -83,7 +87,9 @@
         <div class="ftr__bot"><span>© 2026 Salvia · Сделано OY</span><span>Изображения созданы нейросетью</span></div>
       </div></footer>
       <a class="wa" href="${wa()}" aria-label="Написать в WhatsApp">${I.wa}<span>Написать в WhatsApp</span></a>
+      <a class="orderbar" data-wa-order href="${wa()}">Заказать в WhatsApp</a>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+    $$('[data-wa-order]').forEach(a => { a.href = wa(); });
     Cart.badge();
     const menu = $('#menu');
     const setMenu = o => { menu.classList.toggle('open', o); menu.setAttribute('aria-hidden', !o); $('[data-menu]').setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
@@ -107,12 +113,23 @@
   }
 
   /* ---------- карточка товара ---------- */
-  function card(p, d = 0) {
+  function card(p, d = 0, compact = false) {
     const tag = p.tag ? `<span class="card__tag ${p.tag === 'Новинка' ? 'card__tag--new' : p.tag === 'Grand' ? 'card__tag--grand' : ''}">${p.tag}</span>` : '';
+    const order = `<a class="card__wa" href="${wa(waText(p))}" aria-label="Заказать ${esc(quoted(p.name))} в WhatsApp, от ${fmt(p.base)}">Заказать</a>`;
+    if (compact) {
+      return `<article class="card card--hit rv" style="--d:${d}s">
+      <a class="card__img" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="864" height="1152"></a>
+      <div class="card__hit">
+        <a class="card__meta" href="product.html?id=${p.id}"><h3>${esc(p.name)}</h3><p class="price">от${NB}${fmt(p.base)}</p></a>
+        ${order}
+      </div>
+    </article>`;
+    }
     return `<article class="card rv" style="--d:${d}s">
       <div class="card__wrap"><a class="card__img" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="864" height="1152">${tag}</a>
       <button class="card__add" data-quick="${p.id}" aria-label="Добавить «${esc(p.name)}» в корзину">${I.plus}</button></div>
       <a class="card__meta" href="product.html?id=${p.id}"><h3>${esc(p.name)}</h3><p class="card__sub">${esc(p.sub)}</p><p class="price">от${NB}${fmt(p.base)}</p></a>
+      ${order}
     </article>`;
   }
   document.addEventListener('click', e => {
@@ -146,7 +163,7 @@
     el.classList.add('tick');
   }
 
-  window.SL = { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, card, reveal, toast, NB, flyToCart, tick, reduce };
+  window.SL = { S, $, $$, fmt, esc, byId, sizePrice, addonById, plural, Cart, I, wa, waText, card, reveal, toast, NB, flyToCart, tick, reduce };
   chrome();
   window.addEventListener('storage', () => Cart.badge());
 })();
