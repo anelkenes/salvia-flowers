@@ -116,7 +116,6 @@
       <div class="card__wrap"><a class="card__img" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="864" height="1152">${tag}</a>
       <button class="card__add" data-quick="${p.id}" aria-label="Добавить «${esc(p.name)}» в корзину">${I.plus}</button></div>
       <a class="card__meta" href="product.html?id=${p.id}"><h3>${esc(p.name)}</h3><p class="price">от${NB}${fmt(p.base)}</p></a>
-      <a class="card__wa" href="${wa(waText(p))}" aria-label="Заказать ${esc(quoted(p.name))} в WhatsApp, от ${fmt(p.base)}">WhatsApp</a>
     </article>`;
   }
   document.addEventListener('click', e => {

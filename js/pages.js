@@ -27,7 +27,34 @@
     $('#news').innerHTML = P.filter(p => p.isNew && !p.types.includes('grand')).slice(0, 4).map((p, i) => card(p, i * .04)).join('');
     $('#glist').innerHTML = P.filter(p => p.types.includes('grand')).sort((a, b) => a.base - b.base).map(p =>
       `<a href="product.html?id=${p.id}"><b>${esc(p.name)}</b><span>от${NB}${fmt(p.base)}</span><small>${esc(p.sub)}</small></a>`).join('');
-    $('#revs').innerHTML = S.reviews.map((r, i) => `<div class="rev rv" style="--d:${i * .1}s"><q>${esc(r.q)}</q><footer><b>${esc(r.n)}</b> · ${esc(r.c)}</footer></div>`).join('');
+    const revs = $('#revs');
+    const dots = $('#revdots');
+    const stamp = `<span class="rev__stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14.2" stroke="currentColor" stroke-width="1.15"/><g fill="currentColor"><ellipse cx="16" cy="10.4" rx="2.35" ry="3.5"/><ellipse cx="21.3" cy="14.2" rx="2.35" ry="3.5" transform="rotate(72 21.3 14.2)"/><ellipse cx="19.3" cy="20.5" rx="2.35" ry="3.5" transform="rotate(144 19.3 20.5)"/><ellipse cx="12.7" cy="20.5" rx="2.35" ry="3.5" transform="rotate(216 12.7 20.5)"/><ellipse cx="10.7" cy="14.2" rx="2.35" ry="3.5" transform="rotate(288 10.7 14.2)"/></g><circle cx="16" cy="16" r="1.7" fill="#f7f5f1"/></svg></span>`;
+    revs.innerHTML = S.reviews.map(r => `<article class="rev">${stamp}<q>${esc(r.q)}</q><footer><b>${esc(r.n)}</b><span>${esc(r.c)}</span></footer></article>`).join('');
+    const cards = $$('.rev', revs);
+    const syncDots = () => {
+      if (!dots || !cards.length) return;
+      const mobile = window.matchMedia('(max-width:899px)').matches;
+      dots.hidden = !mobile;
+      if (!mobile) return;
+      if (!dots.children.length) {
+        dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Отзыв ${i + 1}"></button>`).join('');
+        [...dots.children].forEach((btn, i) => btn.addEventListener('click', () => {
+          const pad = parseFloat(getComputedStyle(revs).paddingLeft) || 24;
+          revs.scrollTo({ left: Math.max(0, cards[i].offsetLeft - pad), behavior: 'smooth' });
+        }));
+      }
+      const origin = revs.getBoundingClientRect().left;
+      let active = 0, best = Infinity;
+      cards.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - origin - 24);
+        if (dist < best) { best = dist; active = i; }
+      });
+      [...dots.children].forEach((btn, i) => btn.setAttribute('aria-current', i === active ? 'true' : 'false'));
+    };
+    revs.addEventListener('scroll', syncDots, { passive: true });
+    window.addEventListener('resize', syncDots);
+    syncDots();
   }
 
   /* ---------- каталог ---------- */
